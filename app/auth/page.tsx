@@ -30,7 +30,7 @@ export default async function AuthPage({ searchParams }: Props) {
       <div className="frame mt-8 rounded-3xl p-5">
         {error === 'link' && (
           <p className="mb-4 rounded-2xl bg-gold/10 px-4 py-3 text-sm text-gold">
-            Ссылка из письма не сработала. Введи код вручную.
+            Ссылка не сработала. Запроси новый код и введи его здесь.
           </p>
         )}
         <AuthForm next={target} />
