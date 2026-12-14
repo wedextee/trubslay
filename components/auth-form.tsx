@@ -27,6 +27,19 @@ export function AuthForm({ next }: { next: string }) {
   const [error, setError] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
 
+  // В этом же браузере подставляем имя и почту после прошлого входа (код не сохраняем).
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('slay-auth-profile') ?? 'null') as
+        | { name?: string; email?: string }
+        | null;
+      if (saved?.name) setName(saved.name);
+      if (saved?.email) setEmail(saved.email);
+    } catch {
+      // повреждённая запись просто игнорируется
+    }
+  }, []);
+
   useEffect(() => {
     if (cooldown <= 0) return;
     const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
@@ -95,6 +108,14 @@ export function AuthForm({ next }: { next: string }) {
     }
     // имя пишем уже в сессию: signInWithOtp сохраняет metadata только новым пользователям
     if (name.trim()) await supabase.auth.updateUser({ data: { name: name.trim() } });
+    try {
+      localStorage.setItem(
+        'slay-auth-profile',
+        JSON.stringify({ name: name.trim(), email: email.trim().toLowerCase() }),
+      );
+    } catch {
+      // приватный режим — автоподстановка просто не сохранится
+    }
     router.replace(next);
     router.refresh();
   }
