@@ -156,7 +156,7 @@ export function AuthForm({ next }: { next: string }) {
         )}
         <p className="mt-4 text-xs leading-relaxed text-white/35">
           Новый email — сразу регистрация, пароль не нужен. В письме придёт код — введи его на
-          следующем шаге.
+          следующем шаге. Если письмо не пришло, проверь папку «Спам».
         </p>
         </form>
       </>
