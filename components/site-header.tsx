@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { logout } from '@/app/auth/actions';
+import { SoundToggle } from '@/components/sound-toggle';
 import { getUser, isAdmin } from '@/lib/auth';
 
 const navLink = 'inline-flex min-h-11 items-center rounded-full px-3 text-sm text-white/70 hover:text-white';
@@ -26,6 +27,7 @@ export async function SiteHeader() {
               Админка
             </Link>
           )}
+          <SoundToggle />
           {user ? (
             <form action={logout}>
               <button type="submit" className={navLink}>

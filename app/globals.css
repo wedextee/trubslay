@@ -37,6 +37,22 @@
     color: var(--color-ink);
   }
 
+  /* каждая страница мягко «въезжает» при переходе */
+  main {
+    animation: page-in 0.35s ease backwards;
+  }
+
+  /* нажатая кнопка чуть сжимается под пальцем */
+  button {
+    transition: transform 0.12s ease;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  a:active {
+    transform: scale(0.98);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-neon);
     outline-offset: 2px;
@@ -52,6 +68,22 @@
       linear-gradient(165deg, #14141c, #0a0a0f 65%);
     border: 1px solid rgba(201, 255, 74, 0.16);
     box-shadow: 0 24px 50px -34px rgba(201, 255, 74, 0.5);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .frame:hover {
+    border-color: rgba(201, 255, 74, 0.38);
+    box-shadow: 0 24px 50px -30px rgba(201, 255, 74, 0.65);
+  }
+
+  /* выбранный голос: короткий «поп» карточки */
+  .vote-pop {
+    animation: pop 0.35s ease;
+  }
+
+  /* появление hero-блоков сверху вниз (задержку задаёт inline style) */
+  .hero-in {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
 
   .frame-trophy {
@@ -98,5 +130,42 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* уважать системную настройку «меньше анимаций» */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

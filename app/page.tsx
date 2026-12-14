@@ -23,24 +23,33 @@ export default async function HomePage() {
           className="pointer-events-none absolute inset-x-0 -top-32 mx-auto h-96 max-w-3xl bg-[radial-gradient(closest-side,rgba(201,255,74,0.16),transparent)]"
         />
 
-        <p className="relative inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/5 px-3 py-1 text-xs uppercase tracking-[0.14em] text-neon">
+        <p className="hero-in relative inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/5 px-3 py-1 text-xs uppercase tracking-[0.14em] text-neon">
           <span className="size-1.5 rounded-full bg-neon" />
           {status}
         </p>
 
-        <h1 className="relative mt-6 font-display text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.92] tracking-tight">
+        <h1
+          style={{ animationDelay: '80ms' }}
+          className="hero-in relative mt-6 font-display text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.92] tracking-tight"
+        >
           Трубы
           <br />
           <span className="text-neon drop-shadow-[0_0_36px_rgba(201,255,74,0.35)]">Slay</span>{' '}
           <span className="text-[0.38em] tracking-normal text-white/85">2026</span>
         </h1>
 
-        <p className="relative mt-5 max-w-xl text-base leading-relaxed text-white/60">
+        <p
+          style={{ animationDelay: '170ms' }}
+          className="hero-in relative mt-5 max-w-xl text-base leading-relaxed text-white/60"
+        >
           Двадцать номинаций, по одному голосу в каждой. Кто победил — узнаем все вместе, когда
           закроем голосование.
         </p>
 
-        <div className="relative mt-8 flex flex-wrap gap-3">
+        <div
+          style={{ animationDelay: '260ms' }}
+          className="hero-in relative mt-8 flex flex-wrap gap-3"
+        >
           <a
             href="#nominations"
             className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-neon px-6 font-semibold text-ink sm:flex-none"

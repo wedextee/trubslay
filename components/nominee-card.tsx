@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { playPop } from '@/lib/sound';
 import { supabase } from '@/lib/supabase/client';
 
 type Props = {
@@ -35,6 +36,7 @@ export function NomineeCard({ nominationId, nominee, userId, isMine, open, nextU
     if (error) {
       // гонка двух быстрых тапов на одну карточку: голос уже записан, просто обновим вид
       if (error.code === '23505') {
+        playPop();
         router.refresh();
         return;
       }
@@ -47,11 +49,12 @@ export function NomineeCard({ nominationId, nominee, userId, isMine, open, nextU
       );
       return;
     }
+    playPop();
     router.refresh();
   }
 
   return (
-    <article className={`frame reveal rounded-3xl p-4 ${isMine ? 'ring-1 ring-neon/60' : ''}`}>
+    <article className={`frame reveal rounded-3xl p-4 ${isMine ? 'vote-pop ring-1 ring-neon/60' : ''}`}>
       <div className="flex items-start gap-4">
         {nominee.photo_url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -96,6 +99,7 @@ export function NomineeCard({ nominationId, nominee, userId, isMine, open, nextU
         ) : (
           <button
             type="button"
+            data-no-sound="true"
             onClick={vote}
             disabled={busy}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-neon/50 px-4 text-sm font-semibold text-neon disabled:opacity-50"

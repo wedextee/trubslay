@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Unbounded } from 'next/font/google';
 import './globals.css';
+import { SoundFx } from '@/components/sound-fx';
 import { SiteHeader } from '@/components/site-header';
 
 const display = Unbounded({
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
       <body className="antialiased">
+        <SoundFx />
         <SiteHeader />
         {children}
         <footer className="safe-bottom mx-auto mt-20 max-w-6xl px-4 pb-6 text-xs text-white/35">
