@@ -7,7 +7,7 @@ export function ShareButton({ className = '' }: { className?: string }) {
 
   async function share() {
     const url = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
-    const data = { title: 'Трубы Slay', text: 'Голосуй за своих — премия «Трубы Slay»', url };
+    const data = { title: 'Трубы Slay 2026', text: 'Голосуй за своих — премия «Трубы Slay 2026»', url };
 
     if (navigator.share) {
       try {

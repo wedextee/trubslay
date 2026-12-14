@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!nomination) return { title: 'Номинация не найдена' };
   return {
     title: nomination.title,
-    description: nomination.description ?? `Номинация «${nomination.title}» премии «Трубы Slay».`,
+    description: nomination.description ?? `Номинация «${nomination.title}» премии «Трубы Slay 2026».`,
   };
 }
 

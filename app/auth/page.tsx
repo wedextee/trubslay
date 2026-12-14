@@ -18,7 +18,7 @@ export default async function AuthPage({ searchParams }: Props) {
 
   return (
     <main className="mx-auto max-w-md px-4 py-14">
-      <p className="text-xs uppercase tracking-[0.2em] text-neon">Трубы Slay</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-neon">Трубы Slay 2026</p>
       <h1 className="mt-3 font-display text-3xl font-extrabold uppercase leading-tight">
         Вход по почте
       </h1>

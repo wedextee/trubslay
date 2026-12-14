@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Трубы Slay — премия компании';
+export const alt = 'Трубы Slay 2026 — премия компании';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -49,7 +49,18 @@ export default async function OpengraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', fontSize: 150, lineHeight: 0.95 }}>ТРУБЫ</div>
-          <div style={{ display: 'flex', fontSize: 150, lineHeight: 0.95, color: '#c9ff4a' }}>SLAY</div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              fontSize: 150,
+              lineHeight: 0.95,
+              color: '#c9ff4a',
+            }}
+          >
+            SLAY
+            <span style={{ fontSize: 72, color: '#f2f2f5', marginLeft: 28 }}>2026</span>
+          </div>
         </div>
 
         <div style={{ display: 'flex', fontSize: 28, color: 'rgba(242,242,245,0.55)' }}>

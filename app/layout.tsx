@@ -17,21 +17,21 @@ const sans = Inter({
 });
 
 const description =
-  'Премия «Трубы Slay»: 20 номинаций, по одному голосу в каждой, победители объявляются только в конце.';
+  'Премия «Трубы Slay 2026»: 20 номинаций, по одному голосу в каждой, победители объявляются только в конце.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
-  title: { default: 'Трубы Slay', template: '%s — Трубы Slay' },
+  title: { default: 'Трубы Slay 2026', template: '%s — Трубы Slay 2026' },
   description,
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    siteName: 'Трубы Slay',
-    title: 'Трубы Slay',
+    siteName: 'Трубы Slay 2026',
+    title: 'Трубы Slay 2026',
     description,
     url: '/',
   },
-  twitter: { card: 'summary_large_image', title: 'Трубы Slay', description },
+  twitter: { card: 'summary_large_image', title: 'Трубы Slay 2026', description },
 };
 
 export const viewport: Viewport = {
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         {children}
         <footer className="safe-bottom mx-auto mt-20 max-w-6xl px-4 pb-6 text-xs text-white/35">
-          Трубы Slay · премия компании · голоса не показываются до объявления результатов
+          Трубы Slay 2026 · премия компании · голоса не показываются до объявления результатов
         </footer>
       </body>
     </html>

@@ -26,7 +26,8 @@ export default async function HomePage() {
         <h1 className="relative mt-6 font-display text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.92] tracking-tight">
           Трубы
           <br />
-          <span className="text-neon drop-shadow-[0_0_36px_rgba(201,255,74,0.35)]">Slay</span>
+          <span className="text-neon drop-shadow-[0_0_36px_rgba(201,255,74,0.35)]">Slay</span>{' '}
+          <span className="text-[0.38em] tracking-normal text-white/85">2026</span>
         </h1>
 
         <p className="relative mt-5 max-w-xl text-base leading-relaxed text-white/60">

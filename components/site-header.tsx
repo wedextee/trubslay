@@ -11,7 +11,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-white/5 bg-ink/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4">
         <Link href="/" className="font-display text-sm font-medium uppercase tracking-[0.18em]">
-          Трубы&nbsp;<span className="text-neon">Slay</span>
+          Трубы&nbsp;<span className="text-neon">Slay</span>&nbsp;2026
         </Link>
 
         <nav className="flex items-center gap-1">

@@ -13,7 +13,7 @@ export default async function ResultsPage() {
   if (phase !== 'published') {
     return (
       <main className="mx-auto max-w-2xl px-4 py-20 text-center">
-        <p className="text-xs uppercase tracking-[0.2em] text-neon">Трубы Slay</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-neon">Трубы Slay 2026</p>
         <h1 className="mt-4 font-display text-3xl font-extrabold uppercase leading-tight">
           Результаты ещё не объявлены
         </h1>
