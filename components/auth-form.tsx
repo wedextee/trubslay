@@ -168,6 +168,9 @@ export function AuthForm({ next }: { next: string }) {
       <p className="text-sm text-white/60">
         Код отправлен на <span className="text-white">{email}</span>
       </p>
+      <p className="mt-2 text-xs leading-relaxed text-white/40">
+        Если письмо не пришло в течение пары минут, проверь папку «Спам» — код может быть там.
+      </p>
       <label htmlFor="code" className="mt-4 block text-sm text-white/60">
         Код из письма
       </label>
