@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ShareButton } from '@/components/share-button';
 import { getUser, isAdmin } from '@/lib/auth';
 import { getNominations, getSettings } from '@/lib/data';
 import { PHASE_LABEL, endsAtText } from '@/lib/format';
@@ -56,7 +55,6 @@ export default async function HomePage() {
           >
             Голосовать
           </a>
-          <ShareButton />
         </div>
 
         {phase === 'published' && isAdmin(user?.email) && (

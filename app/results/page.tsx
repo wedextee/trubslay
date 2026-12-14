@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ShareButton } from '@/components/share-button';
 import { getUser, isAdmin } from '@/lib/auth';
 import { getResults, getSettings } from '@/lib/data';
 
@@ -45,10 +44,6 @@ export default async function ResultsPage() {
         Победители
       </h1>
       <p className="mt-3 text-white/55">Спасибо всем, кто голосовал. Вот как решила компания.</p>
-      <div className="mt-6">
-        <ShareButton className="border-neon/40 text-neon" />
-      </div>
-
       <div className="mt-10 space-y-12">
         {groups.map((g) => (
           <section key={g.id} className="reveal">
