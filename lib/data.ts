@@ -150,7 +150,14 @@ export async function getVoters(): Promise<Voter[]> {
     const person = people.get(v.user_id);
     const row = byUser.get(v.user_id) ?? {
       id: v.user_id,
-      name: String(person?.user_metadata?.name ?? '') || '—',
+      // Google отдаёт имя в full_name/name/given_name, почтовый вход — в name
+      name:
+        String(
+          person?.user_metadata?.name ||
+            person?.user_metadata?.full_name ||
+            person?.user_metadata?.given_name ||
+            '',
+        ) || '—',
       email: person?.email ?? v.user_id,
       votes: 0,
       lastAt: v.updated_at,

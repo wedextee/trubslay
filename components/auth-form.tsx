@@ -57,6 +57,26 @@ export function AuthForm({ next }: { next: string }) {
     setCooldown(60);
   }
 
+  async function signInWithGoogle() {
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+      },
+    });
+    if (error) {
+      setBusy(false);
+      setError(
+        /provider|unsupported/i.test(error.message)
+          ? 'Вход через Google ещё не включён (Supabase → Authentication → Providers → Google).'
+          : 'Не получилось войти через Google. Попробуй почту с кодом.',
+      );
+    }
+    // успех: браузер сам уйдёт на Google и вернётся в /auth/callback
+  }
+
   async function verify(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -81,7 +101,20 @@ export function AuthForm({ next }: { next: string }) {
 
   if (step === 'email') {
     return (
-      <form onSubmit={sendCode}>
+      <>
+        <button
+          type="button"
+          onClick={signInWithGoogle}
+          disabled={busy}
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-6 font-semibold text-black disabled:opacity-50"
+        >
+          <span aria-hidden className="font-display text-lg leading-none">G</span>
+          {busy ? 'Уходим в Google…' : 'Войти через Google'}
+        </button>
+        <p className="mt-4 flex items-center gap-3 text-xs text-white/35">
+          <span className="h-px flex-1 bg-white/10" />или по почте<span className="h-px flex-1 bg-white/10" />
+        </p>
+        <form onSubmit={sendCode} className="mt-4">
         <label htmlFor="name" className="text-sm text-white/60">
           Как тебя зовут
         </label>
@@ -125,7 +158,8 @@ export function AuthForm({ next }: { next: string }) {
           Новый email — сразу регистрация, пароль не нужен. В письме будет код из 6 цифр и ссылка:
           на телефоне можно просто нажать ссылку.
         </p>
-      </form>
+        </form>
+      </>
     );
   }
 

@@ -82,6 +82,22 @@ npm run check:db                     # миграция целиком на на
 Если SMTP не настраивать — всё равно работает: письмо придёт со встроенного SMTP, и в нём будет
 кнопка-ссылка. Просто лимит около 3–4 писем в час.
 
+### Вход через Google (Gmail) — необязательно
+
+Кнопка «Войти через Google» на `/auth` уже в коде. Осталось включить провайдера:
+
+1. **Google Cloud Console** (`console.cloud.google.com`) → APIs & Services → OAuth consent screen:
+   тип External, название «Трубы Slay», Support/Developer email — твой. Пока статус Testing —
+   вход будет работать только для адресов из списка Test users (добавь свой Gmail); для всех —
+   кнопка **Publish app** на том же экране.
+2. Там же → Credentials → Create credentials → OAuth client ID → тип **Web application**.
+   В Authorized redirect URIs одна строка (для localhost та же — Google всегда ходит в Supabase):
+   `https://tcocaeopumlaptkdiqzh.supabase.co/auth/v1/callback` (подставь свой project ref).
+3. Supabase → **Authentication → Sign In / Providers → Google** → включить, вставить
+   Client ID и Client secret → Save. Секреты живут только в дашборде Supabase, в git/.env их нет.
+4. Проверка: `/auth` → «Войти через Google» → выбрать Gmail → возврат уже залогиненным,
+   в админке имя подтянется из Google-профиля. Redirect URL сайта уже разрешены на шаге 4 выше.
+
 ---
 
 ## 3. Vercel (≈5 минут)
