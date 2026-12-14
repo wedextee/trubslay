@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ConfirmButton } from '@/components/confirm-button';
-import { getNominationById } from '@/lib/data';
+import { getNominationById, getVoters } from '@/lib/data';
 import { nomineeAction } from '../../actions';
 
 export const dynamic = 'force-dynamic';
@@ -25,6 +25,11 @@ export default async function AdminNomineesPage({ params, searchParams }: Props)
   const [{ id }, { ok, err }] = await Promise.all([params, searchParams]);
   const nomination = await getNominationById(id);
   if (!nomination) notFound();
+
+  // имена авторов самодобавленных участников — только здесь, в админке
+  const authors = new Map((await getVoters()).map((v) => [v.id, v.name]));
+  const authorLabel = (uid?: string | null) =>
+    uid ? (authors.get(uid) ?? uid.slice(0, 8)) : 'добавил админ';
 
   const emptyKey = ok ?? '';
 
@@ -138,7 +143,9 @@ export default async function AdminNomineesPage({ params, searchParams }: Props)
                   </span>
                 )}
                 <span className="min-w-0 truncate text-sm">{n.title}</span>
-                <span className="ml-auto shrink-0 text-xs text-white/30">#{n.position}</span>
+                <span className="ml-auto shrink-0 text-xs text-white/30">
+                  {authorLabel(n.added_by)} · #{n.position}
+                </span>
               </summary>
 
               <form action={nomineeAction} className="mt-3 space-y-2">

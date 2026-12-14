@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { AuthForm } from '@/components/auth-form';
 import { getUser } from '@/lib/auth';
+import { safeNext } from '@/lib/safe-next';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +12,7 @@ type Props = { searchParams: Promise<{ next?: string; error?: string }> };
 
 export default async function AuthPage({ searchParams }: Props) {
   const { next, error } = await searchParams;
-  const target = next?.startsWith('/') ? next : '/';
+  const target = safeNext(next);
 
   const user = await getUser();
   if (user) redirect(target);

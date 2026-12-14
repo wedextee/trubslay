@@ -72,6 +72,7 @@ export async function nominationAction(formData: FormData) {
   if (intent === 'create') {
     const title = str(formData, 'title');
     if (!title) fail('/admin', 'У номинации должно быть название');
+    if (title.length > 80) fail('/admin', 'Название слишком длинное (до 80 букв)');
 
     const base = slugify(title);
     const { data: existing } = await db.from('nominations').select('slug').like('slug', `${base}%`);
@@ -96,10 +97,13 @@ export async function nominationAction(formData: FormData) {
   }
 
   if (intent === 'update') {
+    const newTitle = str(formData, 'title');
+    if (newTitle.length > 80) fail('/admin', 'Название слишком длинное (до 80 букв)');
+    if (str(formData, 'description').length > 500) fail('/admin', 'Описание слишком длинное (до 500 букв)');
     const { error } = await db
       .from('nominations')
       .update({
-        title: str(formData, 'title') || undefined,
+        title: newTitle || undefined,
         description: str(formData, 'description') || null,
         position: Number(str(formData, 'position')) || 0,
         is_hidden: formData.get('is_hidden') === 'on',
@@ -126,15 +130,33 @@ export async function nominationAction(formData: FormData) {
 
 type Upload = { url: string } | { error: string };
 
+const PHOTO_TYPES: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+
+/** Тип по первым байтам файла (magic bytes), а не по словам браузера. */
+function sniffImageType(head: Uint8Array): string | null {
+  const starts = (bytes: number[], offset = 0) =>
+    bytes.every((b, i) => head[offset + i] === b);
+  if (starts([0xff, 0xd8, 0xff])) return 'image/jpeg';
+  if (starts([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'image/png';
+  if (starts([0x52, 0x49, 0x46, 0x46]) && starts([0x57, 0x45, 0x42, 0x50], 8)) return 'image/webp';
+  return null;
+}
+
 async function uploadPhoto(file: File, nominationId: string): Promise<Upload> {
-  if (!file.type.startsWith('image/')) return { error: 'Нужна картинка: jpg, png или webp.' };
   if (file.size > 4 * 1024 * 1024) return { error: 'Фото больше 4 МБ — сожми и попробуй снова.' };
 
-  const db = adminClient();
-  const ext = (file.name.split('.').pop() ?? 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-  const path = `${nominationId}/${crypto.randomUUID()}.${ext}`;
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const type = sniffImageType(head);
+  if (!type) return { error: 'Нужна картинка: jpg, png или webp.' };
 
-  const { error } = await db.storage.from('nominees').upload(path, file, { contentType: file.type });
+  const db = adminClient();
+  const path = `${nominationId}/${crypto.randomUUID()}.${PHOTO_TYPES[type]}`;
+
+  const { error } = await db.storage.from('nominees').upload(path, file, { contentType: type });
   if (error) return { error: `Storage: ${error.message}` };
 
   return { url: db.storage.from('nominees').getPublicUrl(path).data.publicUrl };
@@ -163,6 +185,8 @@ export async function nomineeAction(formData: FormData) {
   if (intent === 'create') {
     const title = str(formData, 'title');
     if (!title) fail(back, 'Нужно имя или название');
+    if (title.length > 80) fail(back, 'Имя слишком длинное (до 80 букв)');
+    if (str(formData, 'description').length > 500) fail(back, 'Описание слишком длинное (до 500 букв)');
 
     let photo_url = str(formData, 'photo_url') || null;
     const file = formData.get('photo');
@@ -191,6 +215,8 @@ export async function nomineeAction(formData: FormData) {
       .map((l) => l.trim())
       .filter(Boolean);
     if (lines.length === 0) fail(back, 'Пусто — вставь строки');
+    if (lines.length > 200) fail(back, 'Слишком много строк за раз (до 200)');
+    if (lines.some((l) => l.length > 600)) fail(back, 'Какая-то строка слишком длинная (до 600 букв)');
 
     let position = await nextPosition(nominationId);
     const rows = lines.map((line) => {
@@ -212,6 +238,8 @@ export async function nomineeAction(formData: FormData) {
 
   if (intent === 'update') {
     const id = str(formData, 'id');
+    if (str(formData, 'title').length > 80) fail(back, 'Имя слишком длинное (до 80 букв)');
+    if (str(formData, 'description').length > 500) fail(back, 'Описание слишком длинное (до 500 букв)');
     const patch: Record<string, unknown> = {
       title: str(formData, 'title') || undefined,
       description: str(formData, 'description') || null,

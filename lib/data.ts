@@ -44,6 +44,8 @@ export type Nominee = {
   description: string | null;
   photo_url: string | null;
   position: number;
+  /** кто добавил через сайт; у админских — null. Показывается только в админке. */
+  added_by?: string | null;
 };
 
 export async function getNominationBySlug(slug: string) {
@@ -71,7 +73,7 @@ export async function getNominationById(id: string) {
 async function nomineesOf(nominationId: string): Promise<Nominee[]> {
   const { data } = await adminClient()
     .from('nominees')
-    .select('id, title, description, photo_url, position')
+    .select('id, title, description, photo_url, position, added_by')
     .eq('nomination_id', nominationId)
     .order('position')
     .order('created_at');

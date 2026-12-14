@@ -30,6 +30,8 @@ create table public.nominees (
   description   text,
   photo_url     text,
   position      int not null default 0,
+  -- кто добавил (только самодобавленные через сайт); админские — null. Виден только админу.
+  added_by      uuid references auth.users (id) on delete set null,
   created_at    timestamptz not null default now(),
   unique (id, nomination_id)
 );
@@ -71,6 +73,8 @@ begin
   if not public.voting_open() then
     raise exception 'voting_closed';
   end if;
+  -- параллельные запросы одного человека не обходят лимит 2 секунды
+  perform pg_advisory_xact_lock(hashtextextended(new.user_id::text, 0));
   if exists (
     select 1 from votes
      where user_id = new.user_id

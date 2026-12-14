@@ -46,12 +46,24 @@ export async function addNominee(formData: FormData) {
     fail(slug, 'Такой участник уже есть в этой номинации.');
   }
 
+  // лимит от спама: не больше 5 добавлений за час от одного человека
+  const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const { count } = await db
+    .from('nominees')
+    .select('id', { count: 'exact', head: true })
+    .eq('added_by', user.id)
+    .gte('created_at', hourAgo);
+  if ((count ?? 0) >= 5) {
+    fail(slug, 'Ты уже добавил 5 участников за час. Подожди немного — потом можно ещё.');
+  }
+
   const position = Math.max(0, ...(existing ?? []).map((n) => n.position ?? 0)) + 1;
   const { error } = await db.from('nominees').insert({
     nomination_id: nomination.id,
     title,
     description: description || null,
     position,
+    added_by: user.id,
   });
   if (error) fail(slug, 'Не получилось добавить. Попробуй ещё раз.');
 

@@ -52,6 +52,8 @@ npm run check:db                     # миграция целиком на на
    Копировать лучше из VS Code (Ctrl+A, Ctrl+C): если гнать файл через буфер PowerShell,
    кириллица в названиях номинаций может приехать «кракозябрами». После Run проверь
    `Table Editor → nominations` — названия должны читаться.
+   Если база уже была создана раньше — дополнительно выполни `supabase/migrations/0002_security.sql`:
+   она добавит колонку автора самодобавленных участников и замок от обхода лимита голосов.
 3. **Settings → API → API Keys**: скопировать `Project URL`, `Publishable key` (`sb_publishable_…`,
    это бывший anon) и `Secret key` (`sb_secret_…`, бывший service_role) в `.env.local`.
    Старые ключи `eyJ…` (Legacy API keys) не нужны — Supabase выключает их в 2027.

@@ -1,3 +1,4 @@
+import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 
 /** Сервисный ключ: обходит RLS. Только в server actions / серверных компонентах. */
