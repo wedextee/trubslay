@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { ShareButton } from '@/components/share-button';
+import { getUser, isAdmin } from '@/lib/auth';
 import { getResults, getSettings } from '@/lib/data';
 
 export const dynamic = 'force-dynamic';
@@ -8,6 +10,10 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Результаты' };
 
 export default async function ResultsPage() {
+  // итоги — только для админов; остальным обычная 404, как в /admin
+  const user = await getUser();
+  if (!isAdmin(user?.email)) notFound();
+
   const { phase } = await getSettings();
 
   if (phase !== 'published') {

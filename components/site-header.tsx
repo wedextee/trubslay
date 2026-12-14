@@ -15,9 +15,12 @@ export async function SiteHeader() {
         </Link>
 
         <nav className="flex items-center gap-1">
-          <Link href="/results" className={navLink}>
-            Итоги
-          </Link>
+          {/* итоги видят только админы */}
+          {isAdmin(user?.email) && (
+            <Link href="/results" className={navLink}>
+              Итоги
+            </Link>
+          )}
           {isAdmin(user?.email) && (
             <Link href="/admin" className={navLink}>
               Админка

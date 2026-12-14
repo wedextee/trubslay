@@ -1,12 +1,17 @@
 import Link from 'next/link';
 import { ShareButton } from '@/components/share-button';
+import { getUser, isAdmin } from '@/lib/auth';
 import { getNominations, getSettings } from '@/lib/data';
 import { PHASE_LABEL, endsAtText } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [{ phase, votingEndsAt }, nominations] = await Promise.all([getSettings(), getNominations()]);
+  const [{ phase, votingEndsAt }, nominations, user] = await Promise.all([
+    getSettings(),
+    getNominations(),
+    getUser(),
+  ]);
   const ends = endsAtText(votingEndsAt);
   const status = phase === 'voting' && ends ? `${PHASE_LABEL.voting} до ${ends}` : PHASE_LABEL[phase];
 
@@ -45,7 +50,7 @@ export default async function HomePage() {
           <ShareButton />
         </div>
 
-        {phase === 'published' && (
+        {phase === 'published' && isAdmin(user?.email) && (
           <Link
             href="/results"
             className="relative mt-4 inline-flex min-h-11 items-center text-sm text-gold underline decoration-gold/40 underline-offset-4"
