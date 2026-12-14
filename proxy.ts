@@ -3,6 +3,14 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 /** Обновляет сессию Supabase на каждом запросе, чтобы вход не отваливался через час. */
 export default async function proxy(request: NextRequest) {
+  // если Supabase по какой-то причине приземлил code на корень (не в allowlist /auth/callback) — доставляем сами
+  const code = request.nextUrl.searchParams.get('code');
+  if (code && request.nextUrl.pathname !== '/auth/callback') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/auth/callback';
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
