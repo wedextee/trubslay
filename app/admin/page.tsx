@@ -136,10 +136,6 @@ export default async function AdminPage({
         <div className="mt-3 space-y-2">
           {nominations.map((n) => (
             <form key={n.id} action={nominationAction} className="frame rounded-2xl p-3">
-              <p className="mb-2 px-1 text-sm font-semibold text-white/85">
-                {n.title}
-                <span className="ml-2 text-xs font-normal text-white/35">#{n.position}</span>
-              </p>
               <input type="hidden" name="id" value={n.id} />
               <div className="flex min-w-0 gap-2">
                 <input
