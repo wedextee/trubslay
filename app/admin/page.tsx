@@ -141,13 +141,18 @@ export default async function AdminPage({
                 <span className="ml-2 text-xs font-normal text-white/35">#{n.position}</span>
               </p>
               <input type="hidden" name="id" value={n.id} />
-              <div className="flex gap-2">
-                <input name="title" defaultValue={n.title} className={input} aria-label="Название" />
+              <div className="flex min-w-0 gap-2">
+                <input
+                  name="title"
+                  defaultValue={n.title}
+                  className={`${input} min-w-0 flex-1`}
+                  aria-label="Название"
+                />
                 <input
                   name="position"
                   type="number"
                   defaultValue={n.position}
-                  className={`${input} w-20 shrink-0`}
+                  className="w-20 shrink-0 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-base text-white placeholder:text-white/30 focus:border-neon/60 focus:outline-none"
                   aria-label="Порядок"
                 />
               </div>
