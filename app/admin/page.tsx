@@ -234,6 +234,76 @@ export default async function AdminPage({
             </tbody>
           </table>
         </div>
+
+        <div className="mt-6">
+          <h3 className="font-display text-base uppercase tracking-[0.12em] text-white/70">
+            Голоса и добавленные номинанты по пользователям
+          </h3>
+          <p className="mt-1 text-xs text-white/35">
+            Раскрой карточку пользователя, чтобы увидеть номинации, выбор и добавленных им людей.
+            Данные видны только администраторам.
+          </p>
+
+          <div className="mt-4 space-y-2">
+            {voters.length === 0 && (
+              <p className="frame rounded-2xl px-4 py-4 text-sm text-white/40">
+                Пока нет ни голосов, ни добавленных пользователями номинантов.
+              </p>
+            )}
+
+            {voters.map((v) => (
+              <details key={v.id} className="frame rounded-2xl px-4 py-3">
+                <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span className="font-semibold text-white/85">{v.name}</span>
+                  <span className="max-w-full truncate text-white/45">{v.email}</span>
+                  <span className="ml-auto shrink-0 text-xs text-white/40">
+                    голосов: {v.votes} · добавлено: {v.additions.length}
+                  </span>
+                </summary>
+
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  <section>
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-neon">
+                      За кого проголосовал
+                    </h4>
+                    {v.choices.length === 0 ? (
+                      <p className="mt-2 text-sm text-white/35">Голосов пока нет.</p>
+                    ) : (
+                      <ul className="mt-2 space-y-1.5 text-sm">
+                        {v.choices.map((choice, index) => (
+                          <li key={`${choice.nominationTitle}-${choice.nomineeTitle}-${index}`}>
+                            <span className="text-white/45">{choice.nominationTitle}: </span>
+                            <span className="text-white/85">{choice.nomineeTitle}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+
+                  <section>
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+                      Каких номинантов добавил
+                    </h4>
+                    {v.additions.length === 0 ? (
+                      <p className="mt-2 text-sm text-white/35">
+                        Сам никого не добавлял — добавлял только админ.
+                      </p>
+                    ) : (
+                      <ul className="mt-2 space-y-1.5 text-sm">
+                        {v.additions.map((addition, index) => (
+                          <li key={`${addition.nominationTitle}-${addition.nomineeTitle}-${index}`}>
+                            <span className="text-white/45">{addition.nominationTitle}: </span>
+                            <span className="text-white/85">{addition.nomineeTitle}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

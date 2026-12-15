@@ -129,29 +129,48 @@ export async function getResults(includeHidden = false): Promise<ResultGroup[]> 
     });
 }
 
+export type VoterChoice = { nominationTitle: string; nomineeTitle: string };
+export type VoterAddition = { nominationTitle: string; nomineeTitle: string };
+
 export type Voter = {
   id: string;
   name: string;
   email: string;
   votes: number;
   lastAt: string;
+  choices: VoterChoice[];
+  additions: VoterAddition[];
 };
 
-/** Кто голосовал — для модерации накрутки. */
+/** Кто голосовал и кого добавил — для модерации накрутки. Видно только в админке. */
 export async function getVoters(): Promise<Voter[]> {
   const db = adminClient();
-  const [{ data: votes }, { data: users }] = await Promise.all([
-    db.from('votes').select('user_id, updated_at'),
+  const [{ data: voteRows }, { data: nomineeRows }, { data: users }] = await Promise.all([
+    db.from('votes').select('user_id, nomination_id, nominee_id, updated_at'),
+    db
+      .from('nominees')
+      .select('nomination_id, title, added_by, created_at')
+      .not('added_by', 'is', null)
+      .order('created_at', { ascending: true }),
     db.auth.admin.listUsers({ page: 1, perPage: 1000 }),
   ]);
+
+  const [{ data: nominationRows }, { data: nomineeTitleRows }] = await Promise.all([
+    db.from('nominations').select('id, title'),
+    db.from('nominees').select('id, title'),
+  ]);
+  const nominationTitles = new Map((nominationRows ?? []).map((n) => [n.id, n.title]));
+  const nomineeTitles = new Map((nomineeTitleRows ?? []).map((n) => [n.id, n.title]));
 
   const people = new Map((users?.users ?? []).map((u) => [u.id, u]));
   const byUser = new Map<string, Voter>();
 
-  for (const v of votes ?? []) {
-    const person = people.get(v.user_id);
-    const row = byUser.get(v.user_id) ?? {
-      id: v.user_id,
+  const ensureUser = (userId: string, fallbackAt: string) => {
+    const existing = byUser.get(userId);
+    if (existing) return existing;
+    const person = people.get(userId);
+    const row: Voter = {
+      id: userId,
       // Google отдаёт имя в full_name/name/given_name, почтовый вход — в name
       name:
         String(
@@ -160,13 +179,38 @@ export async function getVoters(): Promise<Voter[]> {
             person?.user_metadata?.given_name ||
             '',
         ) || '—',
-      email: person?.email ?? v.user_id,
+      email: person?.email ?? userId,
       votes: 0,
-      lastAt: v.updated_at,
+      lastAt: fallbackAt,
+      choices: [],
+      additions: [],
     };
+    byUser.set(userId, row);
+    return row;
+  };
+
+  for (const v of voteRows ?? []) {
+    const row = ensureUser(v.user_id, v.updated_at);
     row.votes += 1;
     if (v.updated_at > row.lastAt) row.lastAt = v.updated_at;
-    byUser.set(v.user_id, row);
+    row.choices.push({
+      nominationTitle: nominationTitles.get(v.nomination_id) ?? 'Номинация',
+      nomineeTitle: nomineeTitles.get(v.nominee_id) ?? 'Номинант',
+    });
+  }
+
+  for (const n of nomineeRows ?? []) {
+    if (!n.added_by) continue;
+    const row = ensureUser(n.added_by, n.created_at);
+    if (n.created_at > row.lastAt) row.lastAt = n.created_at;
+    row.additions.push({
+      nominationTitle: nominationTitles.get(n.nomination_id) ?? 'Номинация',
+      nomineeTitle: n.title,
+    });
+  }
+
+  for (const row of byUser.values()) {
+    row.choices.sort((a, b) => a.nominationTitle.localeCompare(b.nominationTitle, 'ru'));
   }
 
   return [...byUser.values()].sort((a, b) => (a.lastAt < b.lastAt ? 1 : -1));
